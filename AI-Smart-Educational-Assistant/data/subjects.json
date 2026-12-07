@@ -1,0 +1,510 @@
+{
+  "Python": {
+    "icon": "🐍",
+    "color": "#3776AB",
+    "description": "Core Python programming from variables and loops to object-oriented design and file handling.",
+    "topics": {
+      "Variables and Data Types": {
+        "keywords": ["variable", "variables", "data type", "types", "int", "float", "string", "str", "bool", "boolean", "type casting", "dynamic typing"],
+        "summary": "Variables store values in memory, and Python automatically infers whether a value is an integer, float, string, or boolean.",
+        "explanations": {
+          "Beginner": "Think of a variable as a labeled jar where you keep data. Unlike some languages, Python does not ask you to write the data type before the name—you just write `age = 21`. Common types are `int` (whole numbers), `float` (decimals), `str` (text inside quotes), and `bool` (`True` or `False`).",
+          "Intermediate": "In Python, variables are references (names) bound to objects in memory rather than fixed memory boxes. Every object carries its type at runtime (`type(x)`), which is called dynamic typing. You can convert between types explicitly using constructors like `int()`, `float()`, and `str()`, and check object identity with `is`.",
+          "Advanced": "Python uses dynamic, strong typing with reference-counted objects (CPython). Immutable types (`int`, `str`, `tuple`) cannot be mutated in place—rebinding creates a new reference—while mutable types (`list`, `dict`) modify the underlying heap object across all aliases. Type hints (`age: int = 21`) improve static analysis without enforcing runtime types."
+        },
+        "examples": {
+          "Beginner": "name = 'Gokul'\nage = 21\ngpa = 8.9\nis_intern = True\nprint(f'{name} is {age} years old. Intern: {is_intern}')",
+          "Intermediate": "raw_score = '92'\nscore = int(raw_score) + 3\nprint(type(raw_score), '->', type(score), score)\n# Output: <class 'str'> -> <class 'int'> 95",
+          "Advanced": "from typing import Final\nMAX_RETRIES: Final[int] = 3\na = [1, 2]\nb = a\nb.append(3)\nprint(a is b, a)  # True [1, 2, 3] because lists are mutable aliases"
+        },
+        "key_takeaways": [
+          "Python infers variable types dynamically at assignment time.",
+          "Use int(), float(), str(), and bool() to safely convert user inputs.",
+          "Strings and numbers are immutable; lists and dictionaries are mutable."
+        ],
+        "practice_tip": "Write a small script that takes a user's birth year as a string, converts it to int, and calculates their age."
+      },
+      "Control Flow and Loops": {
+        "keywords": ["if", "else", "elif", "condition", "loop", "for", "while", "break", "continue", "range", "control flow", "iteration"],
+        "summary": "Control flow statements decide which code runs using conditions (`if/elif/else`) and repeat actions using `for` and `while` loops.",
+        "explanations": {
+          "Beginner": "Programs make decisions just like we do: 'If it rains, take an umbrella; else wear sunglasses.' In Python, we use `if`, `elif`, and `else` with indentation (4 spaces). When you want to repeat an action—like printing numbers 1 to 5—use a `for` loop with `range()` or a `while` loop that runs while a condition is true.",
+          "Intermediate": "Python's `for` loop iterates directly over any iterable (lists, strings, ranges, dicts) using the iterator protocol, avoiding off-by-one index bugs. You can control loop execution with `break` (exit early), `continue` (skip to next iteration), and an optional `else` block that executes only if the loop finishes without `break`.",
+          "Advanced": "Understanding iterables vs iterators (`__iter__` and `__next__`) lets you write memory-efficient loops and generators (`yield`). List/dict comprehensions combine looping and conditional filtering at C-level speed inside CPython, while `enumerate()` and `zip()` keep iteration Pythonic."
+        },
+        "examples": {
+          "Beginner": "score = 82\nif score >= 80:\n    print('Distinction!')\nelif score >= 50:\n    print('Passed!')\nelse:\n    print('Try again!')\n\nfor i in range(1, 4):\n    print('Attempt:', i)",
+          "Intermediate": "numbers = [10, 25, 30, 45]\nfor idx, val in enumerate(numbers):\n    if val % 2 != 0:\n        continue\n    print(f'Even value at index {idx}: {val}')",
+          "Advanced": "squares_of_evens = [n ** 2 for n in range(10) if n % 2 == 0]\nprint(squares_of_evens)  # [0, 4, 16, 36, 64]"
+        },
+        "key_takeaways": [
+          "Indentation defines code blocks in Python—always keep it consistent (4 spaces).",
+          "Use 'for' when iterating over a known collection and 'while' for condition-based repetition.",
+          "Use 'enumerate()' instead of manual index counters."
+        ],
+        "practice_tip": "Print FizzBuzz from 1 to 30 using a for loop and if/elif/else conditions."
+      },
+      "Functions and Modules": {
+        "keywords": ["function", "def", "return", "parameter", "argument", "module", "import", "lambda", "scope", "kwargs", "args"],
+        "summary": "Functions package reusable logic under a name, while modules organize related functions across Python files.",
+        "explanations": {
+          "Beginner": "A function is like a recipe you write once and reuse whenever you need it. You define it with `def`, give it inputs (parameters), and send back an answer with `return`. A module is simply another `.py` file whose functions you bring into your program with `import`.",
+          "Intermediate": "Python functions support positional arguments, keyword arguments, default values, and variable-length arguments (`*args`, `**kwargs`). Variables created inside a function have local scope. Modules prevent code duplication and organize large apps cleanly when imported with `import module` or `from module import func`.",
+          "Advanced": "Functions in Python are first-class objects: they can be passed as arguments, returned by higher-order functions (decorators), and inspected at runtime. Closures capture enclosing scope variables, and `functools` provides tools like `lru_cache` and `partial` for clean functional composition."
+        },
+        "examples": {
+          "Beginner": "def greet_student(name, course='Python'):\n    return f'Hello {name}, welcome to {course}!'\n\nprint(greet_student('Gokul'))",
+          "Intermediate": "def average_score(*scores):\n    return round(sum(scores) / len(scores), 2) if scores else 0\n\nprint(average_score(85, 90, 78))",
+          "Advanced": "from functools import lru_cache\n\n@lru_cache(maxsize=64)\ndef fib(n: int) -> int:\n    return n if n < 2 else fib(n - 1) + fib(n - 2)"
+        },
+        "key_takeaways": [
+          "Always prefer returning values from functions over only printing inside them.",
+          "Avoid mutable default arguments like def f(items=[]); use None instead.",
+          "Split large scripts into focused modules for maintainability."
+        ],
+        "practice_tip": "Create a helper function `calculate_grade(score)` that returns 'A', 'B', 'C', or 'F'."
+      },
+      "Data Structures (Lists & Dicts)": {
+        "keywords": ["list", "dictionary", "dict", "tuple", "set", "data structure", "slicing", "append", "keys", "values", "comprehension"],
+        "summary": "Python's built-in collections—lists, tuples, sets, and dictionaries—let you store, search, and organize groups of data efficiently.",
+        "explanations": {
+          "Beginner": "A `list` is an ordered collection you can change, written with square brackets: `['Python', 'Math']`. A `tuple` uses parentheses `()` and cannot be changed. A `set` uses `{}` for unique items only. A `dict` (dictionary) stores `key: value` pairs, just like a real dictionary maps a word to its meaning!",
+          "Intermediate": "Choosing the right structure makes code faster and cleaner: lists support slicing (`items[1:4]`) and O(1) append; sets give O(1) membership testing (`x in my_set`) and set math (`&`, `|`); dictionaries provide O(1) average lookup by key using hash tables and preserve insertion order.",
+          "Advanced": "Dictionaries and sets rely on hashable keys (`__hash__` and `__eq__`). For specialized cases, Python's `collections` module offers `defaultdict`, `Counter`, `deque` (O(1) pops from both ends), and `namedtuple` / `dataclass` for structured records."
+        },
+        "examples": {
+          "Beginner": "topics = ['Variables', 'Loops']\ntopics.append('Functions')\nstudent = {'name': 'Gokul', 'score': 92}\nprint(topics[0], student['score'])",
+          "Intermediate": "scores = [80, 95, 80, 70]\nunique_scores = sorted(set(scores))\npassed = {s: s >= 75 for s in unique_scores}\nprint(passed)",
+          "Advanced": "from collections import Counter\nwords = ['ai', 'ml', 'ai', 'python', 'ml', 'ai']\nprint(Counter(words).most_common(2))  # [('ai', 3), ('ml', 2)]"
+        },
+        "key_takeaways": [
+          "Use lists for ordered sequences and dictionaries for fast key-value lookups.",
+          "Use sets to remove duplicates and check membership quickly.",
+          "Use dict.get(key, default) to avoid KeyError on missing keys."
+        ],
+        "practice_tip": "Build a dictionary mapping 3 subjects to lists of scores, then print the average for each subject."
+      },
+      "Object-Oriented Programming": {
+        "keywords": ["oop", "class", "object", "inheritance", "encapsulation", "polymorphism", "self", "init", "method", "attribute"],
+        "summary": "Object-Oriented Programming (OOP) models real-world entities as classes bundling data (attributes) and behavior (methods).",
+        "explanations": {
+          "Beginner": "A `class` is a blueprint—like a student ID card template—and an `object` is a real student created from that blueprint. Inside a class, `__init__` sets up initial details (like `name` and `id`), and `self` refers to the specific object being used.",
+          "Intermediate": "OOP is built on four pillars: Encapsulation (keeping data and methods together), Abstraction (hiding internal complexity), Inheritance (a child class reusing and extending a parent class via `super()`), and Polymorphism (different classes sharing the same method name with custom behavior).",
+          "Advanced": "Python supports dunder (magic) methods like `__repr__`, `__eq__`, and `__len__`, `@property` descriptors for validated attribute access, `@dataclass` to eliminate boilerplate, and abstract base classes (`abc.ABC`) to enforce interface contracts."
+        },
+        "examples": {
+          "Beginner": "class Student:\n    def __init__(self, name, code):\n        self.name = name\n        self.code = code\n\n    def introduce(self):\n        return f'Hi, I am {self.name} ({self.code})'\n\ns = Student('Gokul', 'DAS015113')\nprint(s.introduce())",
+          "Intermediate": "class User:\n    def __init__(self, name):\n        self.name = name\n    def role(self):\n        return 'General User'\n\nclass Tutor(User):\n    def role(self):\n        return 'AI Subject Tutor'",
+          "Advanced": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass QuizResult:\n    subject: str\n    score: int\n    total: int\n    @property\n    def percentage(self) -> float:\n        return round((self.score / self.total) * 100, 2)"
+        },
+        "key_takeaways": [
+          "A class defines structure; an instance is a concrete object created from it.",
+          "Always include 'self' as the first parameter of instance methods.",
+          "Prefer composition over deep inheritance hierarchies when possible."
+        ],
+        "practice_tip": "Create a `Course` class with `title`, `topics` list, and an `add_topic()` method."
+      },
+      "File Handling & Exceptions": {
+        "keywords": ["file", "open", "read", "write", "json", "csv", "with", "try", "except", "exception", "error handling", "finally"],
+        "summary": "File handling reads and persists data on disk safely using `with open(...)`, while `try/except` prevents crashes from runtime errors.",
+        "explanations": {
+          "Beginner": "To save data so it is not lost when a program closes, we write it to files like `.txt` or `.json`. Using `with open('notes.txt', 'w') as f:` automatically closes the file when done. If something might go wrong—like dividing by zero or opening a missing file—wrap it in `try` and `except` so your app shows a friendly message instead of crashing.",
+          "Intermediate": "Use Python's built-in `json` module (`json.load` / `json.dump`) to store structured dictionaries and lists cleanly. Always specify `encoding='utf-8'` on Windows to avoid character decoding errors. Catch specific exceptions (`FileNotFoundError`, `ValueError`, `json.JSONDecodeError`) rather than a bare `except:`.",
+          "Advanced": "Use `pathlib.Path` for cross-platform file paths, atomic write patterns (write to temp file, then replace) to avoid JSON corruption, and custom exception classes inheriting from `Exception` for domain-specific error handling in larger applications."
+        },
+        "examples": {
+          "Beginner": "try:\n    num = int(input('Enter a number: '))\n    print(100 / num)\nexcept ValueError:\n    print('Please enter digits only!')\nexcept ZeroDivisionError:\n    print('Cannot divide by zero!')",
+          "Intermediate": "import json\ndata = {'student': 'Gokul', 'completed': 4}\nwith open('progress.json', 'w', encoding='utf-8') as f:\n    json.dump(data, f, indent=2)",
+          "Advanced": "from pathlib import Path\nimport json\n\ndef safe_read_json(path: Path, default=None):\n    try:\n        return json.loads(path.read_text(encoding='utf-8'))\n    except (FileNotFoundError, json.JSONDecodeError):\n        return {} if default is None else default"
+        },
+        "key_takeaways": [
+          "Always use the 'with' context manager when opening files.",
+          "Catch specific exceptions instead of silencing all errors.",
+          "Specify encoding='utf-8' when reading or writing text/JSON files."
+        ],
+        "practice_tip": "Write a function that safely loads a JSON file and returns an empty dictionary if the file does not exist yet."
+      }
+    }
+  },
+  "Data Science": {
+    "icon": "📊",
+    "color": "#00A896",
+    "description": "Data manipulation, exploratory analysis, feature preprocessing, and machine learning with NumPy, Pandas, and Scikit-learn.",
+    "topics": {
+      "NumPy Arrays & Vectorization": {
+        "keywords": ["numpy", "array", "ndarray", "vectorization", "broadcasting", "shape", "reshape", "matrix", "np"],
+        "summary": "NumPy provides fast multi-dimensional arrays and vectorized math operations that avoid slow Python loops.",
+        "explanations": {
+          "Beginner": "A NumPy array looks like a Python list of numbers, but it is super fast and designed for math! Instead of looping through every number to multiply by 2, you simply write `arr * 2` and NumPy updates every number at once.",
+          "Intermediate": "NumPy's `ndarray` stores homogeneous elements in contiguous memory, enabling vectorized C-level operations and broadcasting (automatically matching array shapes during arithmetic). Key attributes include `.shape`, `.ndim`, and `.dtype`, and functions like `np.mean()`, `np.std()`, and `np.reshape()`.",
+          "Advanced": "Understanding memory layout (C-contiguous vs Fortran-contiguous), views vs copies during slicing, and broadcasting rules (aligning trailing dimensions of size 1 or equal) avoids hidden memory allocations in large numerical pipelines."
+        },
+        "examples": {
+          "Beginner": "import numpy as np\nscores = np.array([75, 80, 90, 85])\nprint('Average:', scores.mean())\nprint('Bonus +5:', scores + 5)",
+          "Intermediate": "import numpy as np\nmat = np.arange(1, 7).reshape(2, 3)\ncol_means = mat.mean(axis=0)\nprint('Normalized:\\n', mat - col_means)",
+          "Advanced": "import numpy as np\nX = np.random.default_rng(42).normal(size=(100, 4))\nX_std = (X - X.mean(axis=0)) / X.std(axis=0)"
+        },
+        "key_takeaways": [
+          "Prefer vectorized NumPy operations over Python for-loops for numerical arrays.",
+          "Use axis=0 for column-wise operations and axis=1 for row-wise operations.",
+          "Watch out for slices returning views—use .copy() when you need an independent array."
+        ],
+        "practice_tip": "Create a 3x3 NumPy array of numbers 1-9 and compute the sum of each row."
+      },
+      "Pandas DataFrames": {
+        "keywords": ["pandas", "dataframe", "series", "csv", "groupby", "merge", "loc", "iloc", "filter", "df"],
+        "summary": "Pandas DataFrames represent tabular data with labeled rows and columns, making filtering, grouping, and aggregation effortless.",
+        "explanations": {
+          "Beginner": "Think of a Pandas DataFrame as a smart Excel spreadsheet inside Python! Each column is a `Series`, and the whole table is a `DataFrame`. You can view the top rows with `.head()`, filter rows with conditions, and compute averages per group using `.groupby()`.",
+          "Intermediate": "Use `.loc[]` for label-based indexing and `.iloc[]` for integer-position indexing. Combine tables with `pd.merge()` (SQL-style joins) or `pd.concat()`, and summarize insights rapidly using `.describe()`, `.value_counts()`, and `.groupby().agg()`.",
+          "Advanced": "Method chaining (`.assign()`, `.query()`, `.pipe()`) produces readable, reproducible data pipelines without `SettingWithCopyWarning`. Choosing appropriate dtypes (`category` for repeated strings, `datetime64` for timestamps) significantly reduces memory footprint."
+        },
+        "examples": {
+          "Beginner": "import pandas as pd\ndf = pd.DataFrame({'student': ['Gokul', 'Priya'], 'score': [92, 88]})\nprint(df[df['score'] >= 90])",
+          "Intermediate": "summary = df.groupby('subject')['score'].agg(['mean', 'max', 'count'])\nprint(summary.sort_values('mean', ascending=False))",
+          "Advanced": "clean_df = (df.dropna(subset=['score'])\n              .assign(passed=lambda d: d['score'] >= 70)\n              .sort_values('score', ascending=False))"
+        },
+        "key_takeaways": [
+          "Use .loc for label selection and .iloc for positional selection.",
+          "Always inspect new datasets with .info(), .head(), and .describe().",
+          "Avoid chained indexing like df[cond]['col'] = val; use df.loc[cond, 'col'] = val."
+        ],
+        "practice_tip": "Create a DataFrame of 5 students with subjects and scores, then calculate the mean score per subject."
+      },
+      "Data Cleaning & Preprocessing": {
+        "keywords": ["cleaning", "missing values", "null", "nan", "fillna", "dropna", "scaling", "encoding", "outlier", "preprocessing", "imputation"],
+        "summary": "Data cleaning handles missing values, duplicates, outliers, and feature encoding before feeding data into ML models.",
+        "explanations": {
+          "Beginner": "Real-world data is messy—it has blanks (`NaN`), duplicate rows, and text categories that ML models cannot read directly. Cleaning means filling or dropping missing values (`fillna`, `dropna`), removing duplicates, and converting categories into numbers.",
+          "Intermediate": "Common preprocessing steps include imputing missing values (mean/median for numeric, mode for categorical), scaling features (`StandardScaler` or `MinMaxScaler`) so large numbers don't dominate, and encoding text labels (`OneHotEncoder` or `LabelEncoder`).",
+          "Advanced": "Always fit scalers and imputers ONLY on the training set—never on the full dataset—to prevent data leakage! Scikit-learn `Pipeline` and `ColumnTransformer` encapsulate preprocessing steps cleanly so train and test transforms stay identical."
+        },
+        "examples": {
+          "Beginner": "df['score'] = df['score'].fillna(df['score'].median())\ndf = df.drop_duplicates()",
+          "Intermediate": "from sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)",
+          "Advanced": "from sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler"
+        },
+        "key_takeaways": [
+          "Never fit scalers or encoders on test data—use fit_transform on train and transform on test.",
+          "Median imputation is more robust to outliers than mean imputation.",
+          "Use Scikit-learn Pipelines to eliminate data leakage."
+        ],
+        "practice_tip": "Check a sample DataFrame for missing values with `df.isna().sum()` and fill numeric blanks with the median."
+      },
+      "Exploratory Data Analysis": {
+        "keywords": ["eda", "exploratory", "correlation", "histogram", "boxplot", "distribution", "visualization", "plotly", "outlier", "trend"],
+        "summary": "Exploratory Data Analysis (EDA) uses summary statistics and interactive charts to uncover patterns, correlations, and anomalies.",
+        "explanations": {
+          "Beginner": "Before building any AI model, data scientists play detective! Exploratory Data Analysis (EDA) means looking at charts—like bar charts, histograms, and scatter plots—to see trends, spot weird outliers, and understand what the data is telling us.",
+          "Intermediate": "EDA combines univariate checks (histograms, boxplots for skewness and IQR outliers), bivariate analysis (scatter plots, Pearson/Spearman correlation heatmaps), and group comparisons to form hypotheses and guide feature engineering.",
+          "Advanced": "High-quality EDA checks class imbalance, multicollinearity (VIF), missingness mechanisms (MCAR vs MAR), and temporal drift before committing to model architectures."
+        },
+        "examples": {
+          "Beginner": "print(df.describe())\nprint(df['subject'].value_counts())",
+          "Intermediate": "corr_matrix = df.select_dtypes('number').corr()\nprint(corr_matrix)",
+          "Advanced": "q1, q3 = df['score'].quantile([0.25, 0.75])\niqr = q3 - q1\noutliers = df[(df['score'] < q1 - 1.5*iqr) | (df['score'] > q3 + 1.5*iqr)]"
+        },
+        "key_takeaways": [
+          "Visualize distributions before relying solely on mean/average—averages hide skewness.",
+          "Correlation does not imply causation.",
+          "Use IQR or z-scores to inspect potential outliers rather than blindly deleting them."
+        ],
+        "practice_tip": "Compute `.describe()` and `.corr(numeric_only=True)` on a dataset of student study hours and quiz scores."
+      },
+      "Supervised Machine Learning": {
+        "keywords": ["machine learning", "supervised", "classification", "regression", "train test split", "scikit-learn", "sklearn", "random forest", "linear regression", "tfidf"],
+        "summary": "Supervised learning trains models on labeled examples to predict continuous numbers (regression) or categories (classification).",
+        "explanations": {
+          "Beginner": "Supervised learning is like studying with an answer key! We give the computer examples with known answers (`X` inputs and `y` labels). If the answer is a number (like predicting exam marks), it is Regression. If the answer is a category (like Pass vs Fail), it is Classification.",
+          "Intermediate": "The standard Scikit-learn workflow is: split data into training and testing sets (`train_test_split`), instantiate a model (e.g., `LogisticRegression`, `DecisionTreeClassifier`, `RandomForestRegressor`), call `.fit(X_train, y_train)`, and generate predictions with `.predict(X_test)`.",
+          "Advanced": "Model selection balances the bias-variance tradeoff: linear models have higher bias and lower variance, whereas deep trees have lower bias and higher variance (mitigated via bagging in Random Forests or boosting in Gradient Boosting). Regularization (L1/L2) controls overfitting."
+        },
+        "examples": {
+          "Beginner": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_tr, y_tr)",
+          "Intermediate": "from sklearn.ensemble import RandomForestClassifier\nclf = RandomForestClassifier(n_estimators=100, random_state=42)\nclf.fit(X_tr, y_tr)\npreds = clf.predict(X_te)",
+          "Advanced": "from sklearn.model_selection import cross_val_score\nscores = cross_val_score(clf, X, y, cv=5, scoring='f1_weighted')\nprint('5-Fold F1:', scores.mean())"
+        },
+        "key_takeaways": [
+          "Always hold out a test set (e.g. 20%) to measure real generalization.",
+          "Set random_state for reproducible experiments.",
+          "Use k-fold cross-validation when datasets are small."
+        ],
+        "practice_tip": "Train a simple LinearRegression model to predict quiz score from hours studied."
+      },
+      "Model Evaluation & Metrics": {
+        "keywords": ["accuracy", "precision", "recall", "f1", "confusion matrix", "rmse", "mae", "r2", "overfitting", "evaluation", "metrics", "cosine similarity"],
+        "summary": "Evaluation metrics measure how well a model or recommender performs and reveal issues like overfitting or class imbalance.",
+        "explanations": {
+          "Beginner": "How do we know if our AI model is actually smart? We test it on unseen data! For classification, Accuracy tells how many predictions were right, while a Confusion Matrix shows exact mistakes. For predicting numbers, MAE and RMSE tell us how far off our predictions are on average.",
+          "Intermediate": "When classes are imbalanced (e.g. 95% Pass, 5% Fail), Accuracy can mislead—use Precision (correct positive predictions), Recall (how many actual positives were found), and F1-score (harmonic mean). For regression, use MAE, RMSE, and R² score.",
+          "Advanced": "Select metrics aligned with business cost: ROC-AUC and PR-AUC evaluate threshold-independent ranking; cross-entropy (log loss) evaluates probability calibration. Always compare training vs validation scores to diagnose underfitting vs overfitting."
+        },
+        "examples": {
+          "Beginner": "from sklearn.metrics import accuracy_score\nprint('Accuracy:', accuracy_score(y_test, y_pred))",
+          "Intermediate": "from sklearn.metrics import classification_report, confusion_matrix\nprint(confusion_matrix(y_test, y_pred))\nprint(classification_report(y_test, y_pred))",
+          "Advanced": "from sklearn.metrics import mean_squared_error, r2_score\nimport numpy as np\nrmse = np.sqrt(mean_squared_error(y_test, y_pred))\nprint(f'RMSE: {rmse:.2f}, R2: {r2_score(y_test, y_pred):.3f}')"
+        },
+        "key_takeaways": [
+          "Never rely solely on accuracy for imbalanced datasets—check Precision, Recall, and F1.",
+          "Large gap between train score and test score indicates overfitting.",
+          "For regression, RMSE penalizes large errors more heavily than MAE."
+        ],
+        "practice_tip": "Compute accuracy, precision, and recall on a small array of true vs predicted labels."
+      }
+    }
+  },
+  "Mathematics": {
+    "icon": "📐",
+    "color": "#7C3AED",
+    "description": "Essential math foundations for AI and Data Science: linear algebra, probability, statistics, and calculus.",
+    "topics": {
+      "Linear Algebra & Matrices": {
+        "keywords": ["matrix", "matrices", "linear algebra", "transpose", "determinant", "inverse", "eigenvalue", "multiplication"],
+        "summary": "Matrices organize numbers into grids and power transformations in machine learning, neural networks, and computer graphics.",
+        "explanations": {
+          "Beginner": "A matrix is simply a rectangular grid of numbers arranged in rows and columns—just like a table! In AI, datasets are stored as matrices where each row is a student or item, and each column is a feature. You can add matrices of the same size or multiply them using row-by-column rules.",
+          "Intermediate": "Matrix multiplication `A @ B` requires `A`'s columns to match `B`'s rows: `(m × n) @ (n × p) -> (m × p)`. Important operations include transpose (`A.T`), identity matrix (`I`), determinant (measures scaling factor; 0 means singular/non-invertible), and matrix inverse (`A⁻¹`).",
+          "Advanced": "Eigenvalues and eigenvectors (`Av = λv`) uncover invariant directions of linear transformations and form the mathematical backbone of Principal Component Analysis (PCA) and Singular Value Decomposition (SVD) for dimensionality reduction."
+        },
+        "examples": {
+          "Beginner": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nprint('Sum:\\n', A + B)",
+          "Intermediate": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint('Matrix product:\\n', A @ A.T)\nprint('Determinant:', round(np.linalg.det(A), 2))",
+          "Advanced": "import numpy as np\nA = np.array([[4, 2], [1, 3]])\neigvals, eigvecs = np.linalg.eig(A)\nprint('Eigenvalues:', eigvals)"
+        },
+        "key_takeaways": [
+          "Matrix multiplication is NOT commutative: A @ B != B @ A in general.",
+          "Inner dimensions must match for multiplication: (m x n) @ (n x p).",
+          "A square matrix is invertible only if its determinant is non-zero."
+        ],
+        "practice_tip": "Multiply a 2x3 matrix by a 3x2 matrix using NumPy's `@` operator and verify the output shape is 2x2."
+      },
+      "Probability & Bayes Theorem": {
+        "keywords": ["probability", "bayes", "conditional", "independent", "event", "prior", "posterior", "likelihood"],
+        "summary": "Probability quantifies uncertainty from 0 to 1, and Bayes' Theorem updates beliefs when new evidence arrives.",
+        "explanations": {
+          "Beginner": "Probability measures how likely an event is to happen, from `0` (impossible) to `1` (certain). For example, flipping a fair coin has a `0.5` (50%) chance of heads. Bayes' Theorem is a smart rule for updating your guess after seeing a new clue!",
+          "Intermediate": "Conditional probability `P(A|B) = P(A ∩ B) / P(B)` measures the chance of A given B occurred. Bayes' Theorem flips conditional probability: `P(A|B) = [P(B|A) * P(A)] / P(B)`, linking Prior `P(A)`, Likelihood `P(B|A)`, and Posterior `P(A|B)`.",
+          "Advanced": "Bayesian inference powers Naive Bayes classifiers (assuming conditional feature independence given the class), probabilistic graphical models, and A/B testing posterior estimation using conjugate priors."
+        },
+        "examples": {
+          "Beginner": "p_rain = 0.3\np_no_rain = 1 - p_rain\nprint(f'Chance of dry weather: {p_no_rain:.0%}')",
+          "Intermediate": "# Bayes Theorem: P(Disease|Positive)\np_d = 0.01\np_pos_given_d = 0.99\np_pos_given_no_d = 0.05\np_pos = p_pos_given_d * p_d + p_pos_given_no_d * (1 - p_d)\nposterior = (p_pos_given_d * p_d) / p_pos\nprint(f'Posterior probability: {posterior:.3f}')",
+          "Advanced": "# Log-probabilities prevent numerical underflow in Naive Bayes\nimport math\nlog_post = math.log(0.01) + math.log(0.99)"
+        },
+        "key_takeaways": [
+          "All probabilities lie between 0 and 1, and mutually exclusive outcomes sum to 1.",
+          "For independent events, P(A and B) = P(A) * P(B).",
+          "Bayes' Theorem combines prior probability with new evidence."
+        ],
+        "practice_tip": "Calculate the probability of drawing two aces in a row without replacement from a 52-card deck."
+      },
+      "Descriptive Statistics": {
+        "keywords": ["mean", "median", "mode", "variance", "standard deviation", "statistics", "percentile", "iqr", "quartiles"],
+        "summary": "Descriptive statistics summarize datasets using measures of central tendency (mean, median, mode) and spread (variance, standard deviation).",
+        "explanations": {
+          "Beginner": "Descriptive statistics give you a quick snapshot of numbers! The **Mean** is the average, the **Median** is the middle value when sorted, and the **Mode** is the most common value. **Standard deviation** tells you how spread out the scores are around the average.",
+          "Intermediate": "While the Mean is sensitive to extreme outliers, the Median and Interquartile Range (IQR = Q3 - Q1) stay robust for skewed data. Variance `σ²` averages squared deviations from the mean, and Standard Deviation `σ = √σ²` brings spread back to original units.",
+          "Advanced": "Distinguish population variance (divide by N) from sample variance (Bessel's correction: divide by N - 1, `ddof=1` in NumPy). Skewness and kurtosis quantify asymmetry and tail heaviness before parametric modeling."
+        },
+        "examples": {
+          "Beginner": "import statistics as stats\nmarks = [70, 80, 85, 85, 95]\nprint('Mean:', stats.mean(marks), 'Median:', stats.median(marks), 'Mode:', stats.mode(marks))",
+          "Intermediate": "import numpy as np\nmarks = np.array([70, 80, 85, 85, 95])\nprint('Sample Std Dev:', round(np.std(marks, ddof=1), 2))",
+          "Advanced": "import numpy as np\nmarks = np.array([50, 75, 80, 85, 90, 95])\nq25, q50, q75 = np.percentile(marks, [25, 50, 75])\nprint(f'Q1={q25}, Median={q50}, Q3={q75}, IQR={q75-q25}')"
+        },
+        "key_takeaways": [
+          "Use Median instead of Mean when extreme outliers skew your dataset.",
+          "Standard deviation is the square root of variance.",
+          "Use ddof=1 in NumPy for sample standard deviation."
+        ],
+        "practice_tip": "Compare the mean and median of `[60, 65, 70, 75, 1000]` to see how outliers affect them."
+      },
+      "Differential Calculus": {
+        "keywords": ["calculus", "derivative", "gradient", "slope", "chain rule", "partial derivative", "optimization", "gradient descent"],
+        "summary": "Differential calculus measures rates of change (derivatives) and powers gradient descent optimization in machine learning.",
+        "explanations": {
+          "Beginner": "A derivative simply tells you the **slope** or rate of change at any point on a curve—like how fast a car is speeding up right now. In AI, we use derivatives to find the lowest point of an error valley (like rolling a ball downhill) so models make fewer mistakes!",
+          "Intermediate": "Key rules include the power rule `d/dx(xⁿ) = n·xⁿ⁻¹` and the chain rule `d/dx f(g(x)) = f'(g(x))·g'(x)`. For multivariable functions `L(w, b)`, partial derivatives form the **gradient vector** `∇L`, pointing uphill—so gradient descent moves in the `-∇L` direction.",
+          "Advanced": "Backpropagation in neural networks is recursive application of the multivariate chain rule across computational graphs. Learning rate scheduling and momentum/Adam optimizers stabilize convergence on non-convex loss landscapes."
+        },
+        "examples": {
+          "Beginner": "# Derivative of f(x) = x^2 is f'(x) = 2x\nx = 3\nslope = 2 * x\nprint('Slope of x^2 at x=3 is:', slope)",
+          "Intermediate": "# Simple 1D gradient descent to minimize f(x) = (x - 4)^2\nx, lr = 0.0, 0.1\nfor _ in range(25):\n    grad = 2 * (x - 4)\n    x -= lr * grad\nprint('Minimum found near x =', round(x, 3))",
+          "Advanced": "# Numerical finite-difference gradient check\nf = lambda x: x**3 - 2*x\neps = 1e-6\napprox_grad = (f(2 + eps) - f(2 - eps)) / (2 * eps)\nprint('Approx:', round(approx_grad, 4), 'Exact:', 3*(2**2) - 2)"
+        },
+        "key_takeaways": [
+          "The derivative gives the instantaneous rate of change (slope).",
+          "At a smooth local minimum, the derivative/gradient equals zero.",
+          "Gradient descent updates parameters opposite to the gradient direction."
+        ],
+        "practice_tip": "Use 10 iterations of gradient descent in Python to find the minimum of `f(x) = x^2 + 6x + 9`."
+      },
+      "Vectors & Dot Products": {
+        "keywords": ["vector", "dot product", "cosine similarity", "norm", "magnitude", "unit vector", "projection", "orthogonal"],
+        "summary": "Vectors represent quantities with magnitude and direction, and dot products measure similarity between vectors in ML and NLP.",
+        "explanations": {
+          "Beginner": "A vector is just a list of numbers representing a point or arrow in space, like `[3, 4]`. Its length (norm) comes from the Pythagorean theorem: `√(3² + 4²) = 5`. The **dot product** multiplies matching positions and adds them up—helping AI measure how similar two items are!",
+          "Intermediate": "The dot product `a · b = Σ aᵢbᵢ = ||a|| ||b|| cos(θ)`. Dividing the dot product by the product of norms gives **Cosine Similarity** (from -1 to 1), which tells us if two vectors point in the same direction—independent of their lengths! Two non-zero vectors with dot product 0 are orthogonal (perpendicular).",
+          "Advanced": "In NLP and recommendation engines, TF-IDF vectors and dense embeddings use normalized inner products for fast approximate nearest-neighbor retrieval. L2 normalization maps vectors onto the unit hypersphere where dot product equals cosine similarity."
+        },
+        "examples": {
+          "Beginner": "import numpy as np\na = np.array([3, 4])\nprint('Length (L2 norm):', np.linalg.norm(a))",
+          "Intermediate": "import numpy as np\na = np.array([1, 2, 0])\nb = np.array([2, 4, 0])\ncos_sim = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\nprint('Cosine similarity:', round(cos_sim, 3))  # 1.0",
+          "Advanced": "# Batch cosine similarity with L2-normalized rows\nimport numpy as np\nM = np.array([[1.0, 2.0], [2.0, 1.0]])\nM_norm = M / np.linalg.norm(M, axis=1, keepdims=True)\nprint(M_norm @ M_norm.T)"
+        },
+        "key_takeaways": [
+          "L2 norm measures Euclidean length of a vector.",
+          "Dot product = 0 means two vectors are perpendicular (orthogonal).",
+          "Cosine similarity measures angle alignment regardless of vector magnitude."
+        ],
+        "practice_tip": "Compute the cosine similarity between vectors `[1, 0, 1]` and `[0, 1, 0]` and verify it is 0."
+      },
+      "Distributions & Hypothesis Testing": {
+        "keywords": ["normal distribution", "gaussian", "bell curve", "z-score", "p-value", "hypothesis", "null hypothesis", "confidence interval"],
+        "summary": "Probability distributions model how data behaves, while hypothesis testing uses p-values to check if observed differences are statistically real.",
+        "explanations": {
+          "Beginner": "Many measurements—like heights or test scores—follow a symmetric **Normal Distribution** (bell curve), where most values cluster near the average. A **p-value** helps scientists check if a result (like a new teaching method improving scores) happened by real effect or just luck!",
+          "Intermediate": "In a Normal distribution, ~68% of data lies within 1 standard deviation (`μ ± 1σ`), ~95% within `2σ`, and ~99.7% within `3σ`. A **z-score** `(x - μ) / σ` standardizes values. In hypothesis testing, if `p-value < α` (typically 0.05), we reject the null hypothesis `H₀`.",
+          "Advanced": "Beware p-hacking and confusing statistical significance with practical significance (effect size like Cohen's d). By the Central Limit Theorem, sample means approach normality as sample size grows, even if the underlying distribution is skewed."
+        },
+        "examples": {
+          "Beginner": "# Z-score calculation\nscore, mean, std = 88, 75, 6.5\nz = (score - mean) / std\nprint(f'Z-score: {z:.2f} standard deviations above mean')",
+          "Intermediate": "import numpy as np\nsamples = np.random.default_rng(7).normal(loc=75, scale=10, size=1000)\nwithin_1_std = np.mean((samples >= 65) & (samples <= 85))\nprint(f'Within 1 std: {within_1_std:.1%}')",
+          "Advanced": "# Confidence interval for sample mean (95%)\nimport numpy as np\nmean, std, n = 78.5, 9.2, 64\nse = std / np.sqrt(n)\nprint(f'95% CI: ({mean - 1.96*se:.2f}, {mean + 1.96*se:.2f})')"
+        },
+        "key_takeaways": [
+          "68-95-99.7 rule applies to Normal (Gaussian) distributions.",
+          "A p-value < 0.05 indicates low probability of observing the result under H0, not proof H0 is false.",
+          "Central Limit Theorem explains why sample means tend toward normality."
+        ],
+        "practice_tip": "Calculate the z-score for a student scoring 92 when the class average is 78 and std dev is 7."
+      }
+    }
+  },
+  "Web Development": {
+    "icon": "🌐",
+    "color": "#F59E0B",
+    "description": "Modern web engineering with semantic HTML5, CSS3 layouts, interactive JavaScript, DOM events, and REST APIs.",
+    "topics": {
+      "HTML5 Semantic Structure": {
+        "keywords": ["html", "html5", "semantic", "tag", "header", "nav", "main", "article", "section", "footer", "form"],
+        "summary": "Semantic HTML5 uses meaningful tags like `<header>`, `<main>`, `<article>`, and `<footer>` to structure web pages clearly for browsers and screen readers.",
+        "explanations": {
+          "Beginner": "HTML is the skeleton of every webpage! Instead of putting everything inside generic `<div>` boxes, HTML5 gives us meaningful tags like `<header>` for the top banner, `<nav>` for menus, `<main>` for primary content, and `<footer>` for the bottom.",
+          "Intermediate": "Semantic elements improve Search Engine Optimization (SEO) and Accessibility (screen readers jump directly to `<nav>` or `<main>`). Forms use `<label for='id'>`, input types (`email`, `number`, `date`), and `required` attributes for built-in browser validation.",
+          "Advanced": "Combine native semantic landmarks with ARIA attributes (`aria-label`, `aria-live`) only when native HTML semantics are insufficient, and keep heading hierarchy (`h1` -> `h2` -> `h3`) strictly sequential."
+        },
+        "examples": {
+          "Beginner": "<header>\n  <h1>AI Learning Portal</h1>\n  <nav><a href='#quiz'>Quiz</a></nav>\n</header>\n<main>\n  <article><h2>Welcome</h2><p>Start learning today!</p></article>\n</main>",
+          "Intermediate": "<form action='/submit' method='POST'>\n  <label for='email'>Student Email</label>\n  <input id='email' type='email' required />\n  <button type='submit'>Enroll</button>\n</form>",
+          "Advanced": "<section aria-labelledby='progress-heading'>\n  <h2 id='progress-heading'>Course Progress</h2>\n  <progress value='75' max='100'>75%</progress>\n</section>"
+        },
+        "key_takeaways": [
+          "Prefer semantic tags (<main>, <nav>, <button>) over clickable <div> elements.",
+          "Always pair <label> with form inputs and alt text with <img> tags.",
+          "Use exactly one main <h1> per page for clean document hierarchy."
+        ],
+        "practice_tip": "Build a clean HTML5 page skeleton with `<header>`, `<nav>`, `<main>`, and `<footer>`."
+      },
+      "CSS3 Flexbox & Grid": {
+        "keywords": ["css", "css3", "flexbox", "grid", "layout", "display", "justify-content", "align-items", "responsive", "styling"],
+        "summary": "CSS3 Flexbox and Grid provide modern two-dimensional and one-dimensional layout systems without fragile floats.",
+        "explanations": {
+          "Beginner": "CSS dresses up your HTML skeleton with colors, fonts, and spacing! **Flexbox** lines items up neatly in a single row or column (great for navbars and buttons), while **CSS Grid** arranges cards in rows AND columns like a dashboard.",
+          "Intermediate": "In Flexbox (`display: flex`), `justify-content` aligns items along the main axis and `align-items` along the cross axis. In Grid (`display: grid`), `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))` creates responsive card grids automatically without extra media queries.",
+          "Advanced": "Use CSS Custom Properties (`--primary: #4f46e5`) for consistent theming, `clamp()` for fluid typography, and understand the box model (`box-sizing: border-box`) and stacking contexts (`z-index`)."
+        },
+        "examples": {
+          "Beginner": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}",
+          "Intermediate": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 20px;\n}",
+          "Advanced": ":root {\n  --brand: #4f46e5;\n  --radius: 12px;\n}\n.card {\n  border-radius: var(--radius);\n  font-size: clamp(1rem, 1.5vw, 1.25rem);\n}"
+        },
+        "key_takeaways": [
+          "Use Flexbox for 1D alignment (rows OR columns) and Grid for 2D layouts.",
+          "Set box-sizing: border-box globally for predictable element widths.",
+          "Use gap instead of messy margins between flex/grid children."
+        ],
+        "practice_tip": "Create a 3-card dashboard row using CSS Grid that stacks into 1 column on narrow screens."
+      },
+      "JavaScript Fundamentals": {
+        "keywords": ["javascript", "js", "let", "const", "arrow function", "promise", "async", "await", "array", "map", "filter"],
+        "summary": "JavaScript adds logic and interactivity to web pages using variables (`const`/`let`), functions, array methods, and async operations.",
+        "explanations": {
+          "Beginner": "If HTML is the skeleton and CSS is the outfit, **JavaScript** is the brain that makes the webpage interactive! Use `const` for values that won't be reassigned, `let` for values that change, and arrow functions `() => {}` for compact actions.",
+          "Intermediate": "Modern ES6+ JavaScript relies on array methods (`.map()`, `.filter()`, `.reduce()`), destructuring (`const { name } = student`), template literals (`` `Hi ${name}` ``), and `async`/`await` with Promises for non-blocking tasks like fetching data.",
+          "Advanced": "JavaScript runs on a single-threaded event loop: synchronous code runs on the call stack, Promises queue into microtasks (executed before macrotasks like `setTimeout`). Always use strict equality `===` to avoid implicit type coercion bugs."
+        },
+        "examples": {
+          "Beginner": "const student = 'Gokul';\nlet score = 85;\nconst greet = (name) => `Welcome back, ${name}!`;\nconsole.log(greet(student));",
+          "Intermediate": "const scores = [65, 82, 91, 58];\nconst passed = scores.filter(s => s >= 70);\nconsole.log('Passed:', passed);",
+          "Advanced": "async function loadProfile(id) {\n  const res = await fetch(`/api/students/${id}`);\n  if (!res.ok) throw new Error('Load failed');\n  return await res.json();\n}"
+        },
+        "key_takeaways": [
+          "Prefer const by default; use let only when reassignment is required (avoid var).",
+          "Always use === instead of == for comparisons.",
+          "Wrap await calls in try/catch blocks to handle network failures."
+        ],
+        "practice_tip": "Use `.filter()` and `.map()` on an array of quiz scores to get passing scores increased by 5 bonus points."
+      },
+      "DOM Manipulation & Events": {
+        "keywords": ["dom", "document", "queryselector", "event", "addeventlistener", "click", "input", "innertext", "manipulation"],
+        "summary": "The DOM (Document Object Model) lets JavaScript read, update, and react to user clicks, typing, and form submissions dynamically.",
+        "explanations": {
+          "Beginner": "When a browser loads HTML, it builds a live tree of elements called the **DOM**. JavaScript uses `document.querySelector()` to grab an element (like a button or heading) and `addEventListener('click', ...)` to make something happen when the user clicks it!",
+          "Intermediate": "Prefer `element.textContent` over `innerHTML` when inserting user text to prevent XSS security vulnerabilities. Event bubbling lets a single parent listener handle clicks on many child buttons (event delegation), and `event.preventDefault()` stops forms from reloading the page.",
+          "Advanced": "Minimize layout thrashing by batching DOM reads and writes, use `DocumentFragment` when appending many nodes, and debounce rapid `input` or `scroll` events for smooth 60fps UI responsiveness."
+        },
+        "examples": {
+          "Beginner": "const btn = document.querySelector('#submit-btn');\nbtn.addEventListener('click', () => {\n  document.querySelector('#status').textContent = 'Quiz Submitted!';\n});",
+          "Intermediate": "form.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const answer = input.value.trim();\n  if (answer) renderResult(answer);\n});",
+          "Advanced": "list.addEventListener('click', (e) => {\n  const btn = e.target.closest('button[data-id]');\n  if (btn) handleSelect(btn.dataset.id);\n});"
+        },
+        "key_takeaways": [
+          "Use textContent instead of innerHTML for untrusted text to prevent XSS.",
+          "Use event.preventDefault() in form handlers when updating the page with JS.",
+          "Use event delegation on parent containers for dynamic lists."
+        ],
+        "practice_tip": "Create a button that increments a counter displayed inside a `<span>` on every click."
+      },
+      "REST APIs & JSON": {
+        "keywords": ["rest", "api", "http", "get", "post", "put", "delete", "json", "fetch", "status code", "endpoint"],
+        "summary": "REST APIs exchange structured JSON data between frontend apps and backend servers using standard HTTP methods and status codes.",
+        "explanations": {
+          "Beginner": "An **API** is like a waiter at a restaurant: your frontend website sends a request to a URL (endpoint), the backend kitchen prepares the data, and sends back a **JSON** response. `GET` fetches data, `POST` creates new data, `PUT/PATCH` updates it, and `DELETE` removes it.",
+          "Intermediate": "HTTP status codes tell you what happened: `200 OK`, `201 Created`, `400 Bad Request`, `401 Unauthorized`, `404 Not Found`, and `500 Internal Server Error`. In JavaScript, `fetch()` sends requests with headers like `Content-Type: application/json` and `JSON.stringify(body)`.",
+          "Advanced": "Design REST endpoints around nouns (`/api/students/{id}/quizzes`) rather than verbs, keep GET/PUT/DELETE idempotent, validate payloads strictly on the server, and implement pagination and rate limiting for scalable APIs."
+        },
+        "examples": {
+          "Beginner": "fetch('https://api.example.com/courses')\n  .then(res => res.json())\n  .then(data => console.log(data));",
+          "Intermediate": "const res = await fetch('/api/quiz', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ subject: 'Python', score: 90 })\n});",
+          "Advanced": "// Checking status before parsing JSON\nconst res = await fetch(url);\nif (!res.ok) {\n  const err = await res.json().catch(() => ({}));\n  throw new Error(err.message || `HTTP ${res.status}`);\n}"
+        },
+        "key_takeaways": [
+          "Check response.ok before parsing JSON from fetch().",
+          "Know the core HTTP methods: GET, POST, PUT/PATCH, DELETE.",
+          "Use 2xx for success, 4xx for client errors, and 5xx for server errors."
+        ],
+        "practice_tip": "Draw a request-response flow showing a GET request returning JSON with HTTP 200."
+      },
+      "Responsive Design & Accessibility": {
+        "keywords": ["responsive", "media query", "viewport", "accessibility", "a11y", "aria", "contrast", "mobile first", "wcag"],
+        "summary": "Responsive design adapts layouts seamlessly across phones, tablets, and desktops, while accessibility ensures everyone can use your site.",
+        "explanations": {
+          "Beginner": "People visit websites on phones, tablets, and big monitors! **Responsive design** ensures nothing gets cut off or squished—using `<meta name='viewport'>`, flexible units (`%`, `rem`), and CSS `@media` queries. **Accessibility** means adding image `alt` text, readable color contrast, and keyboard support.",
+          "Intermediate": "A **mobile-first** workflow styles small screens first and adds `@media (min-width: 768px)` breakpoints as screen space grows. Follow WCAG AA contrast ratios (at least 4.5:1 for normal text) and ensure all buttons and links have visible `:focus-visible` outlines for keyboard users.",
+          "Advanced": "Test layouts across keyboard-only navigation (`Tab`, `Enter`, `Escape`), screen readers, and reduced-motion preferences (`@media (prefers-reduced-motion: reduce)`). Use relative `rem` units so browser font-size scaling works smoothly."
+        },
+        "examples": {
+          "Beginner": "<meta name='viewport' content='width=device-width, initial-scale=1.0'>\n<img src='chart.png' alt='Student quiz score trend line chart'>",
+          "Intermediate": ".container { padding: 16px; }\n@media (min-width: 768px) {\n  .container { max-width: 960px; margin: 0 auto; }\n}",
+          "Advanced": "button:focus-visible {\n  outline: 3px solid #4f46e5;\n  outline-offset: 2px;\n}"
+        },
+        "key_takeaways": [
+          "Always include the viewport meta tag in HTML documents.",
+          "Never remove keyboard focus outlines without replacing them with an accessible alternative.",
+          "Write descriptive alt text for meaningful images and empty alt='' for decorative icons."
+        ],
+        "practice_tip": "Add a media query that changes a 2-column layout to 1 column below 640px width."
+      }
+    }
+  }
+}

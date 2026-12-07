@@ -1,0 +1,735 @@
+[
+  {
+    "id": "PY-E-01",
+    "subject": "Python",
+    "topic": "Variables and Data Types",
+    "difficulty": "Easy",
+    "question": "Which data type does Python assign to x = 3.14?",
+    "options": ["int", "float", "str", "bool"],
+    "correct_answer": "float",
+    "explanation": "Numbers with decimal points are stored as floating-point numbers (float) in Python."
+  },
+  {
+    "id": "PY-E-02",
+    "subject": "Python",
+    "topic": "Control Flow and Loops",
+    "difficulty": "Easy",
+    "question": "What does range(1, 5) produce when converted to a list?",
+    "options": ["[1, 2, 3, 4, 5]", "[0, 1, 2, 3, 4]", "[1, 2, 3, 4]", "[2, 3, 4, 5]"],
+    "correct_answer": "[1, 2, 3, 4]",
+    "explanation": "range(start, stop) includes start (1) and excludes stop (5), yielding 1, 2, 3, 4."
+  },
+  {
+    "id": "PY-E-03",
+    "subject": "Python",
+    "topic": "Functions and Modules",
+    "difficulty": "Easy",
+    "question": "Which keyword is used to define a function in Python?",
+    "options": ["function", "func", "def", "define"],
+    "correct_answer": "def",
+    "explanation": "Python uses the 'def' keyword followed by the function name and parentheses."
+  },
+  {
+    "id": "PY-E-04",
+    "subject": "Python",
+    "topic": "Data Structures (Lists & Dicts)",
+    "difficulty": "Easy",
+    "question": "Which Python data structure stores unique items and automatically removes duplicates?",
+    "options": ["list", "tuple", "set", "string"],
+    "correct_answer": "set",
+    "explanation": "A set is an unordered collection of unique elements, automatically deduplicating values."
+  },
+  {
+    "id": "PY-E-05",
+    "subject": "Python",
+    "topic": "File Handling & Exceptions",
+    "difficulty": "Easy",
+    "question": "Which block handles errors that occur inside a try block?",
+    "options": ["catch", "except", "error", "handle"],
+    "correct_answer": "except",
+    "explanation": "Python uses try/except blocks to catch and gracefully handle runtime exceptions."
+  },
+  {
+    "id": "PY-M-01",
+    "subject": "Python",
+    "topic": "Data Structures (Lists & Dicts)",
+    "difficulty": "Medium",
+    "question": "What is the safest way to read key 'grade' from a dictionary d without raising a KeyError if it is missing?",
+    "options": ["d['grade']", "d.get('grade', 'N/A')", "d.find('grade')", "d.read('grade')"],
+    "correct_answer": "d.get('grade', 'N/A')",
+    "explanation": "dict.get(key, default) returns the default value when the key does not exist instead of raising KeyError."
+  },
+  {
+    "id": "PY-M-02",
+    "subject": "Python",
+    "topic": "Control Flow and Loops",
+    "difficulty": "Medium",
+    "question": "What does the 'continue' statement do inside a loop?",
+    "options": [
+      "Exits the loop immediately",
+      "Skips the rest of the current iteration and moves to the next one",
+      "Restarts the entire program",
+      "Pauses the loop for 1 second"
+    ],
+    "correct_answer": "Skips the rest of the current iteration and moves to the next one",
+    "explanation": "'continue' jumps straight to the next loop iteration, while 'break' exits the loop completely."
+  },
+  {
+    "id": "PY-M-03",
+    "subject": "Python",
+    "topic": "Object-Oriented Programming",
+    "difficulty": "Medium",
+    "question": "What is the purpose of the __init__ method in a Python class?",
+    "options": [
+      "To delete an object from memory",
+      "To initialize attributes when a new object is created",
+      "To import external libraries",
+      "To convert a class into a dictionary"
+    ],
+    "correct_answer": "To initialize attributes when a new object is created",
+    "explanation": "__init__ is the initializer method invoked automatically whenever a new instance of a class is instantiated."
+  },
+  {
+    "id": "PY-M-04",
+    "subject": "Python",
+    "topic": "Functions and Modules",
+    "difficulty": "Medium",
+    "question": "What does *args allow a Python function to accept?",
+    "options": [
+      "Only keyword arguments",
+      "A variable number of positional arguments as a tuple",
+      "Only integer arguments",
+      "Pointer memory addresses"
+    ],
+    "correct_answer": "A variable number of positional arguments as a tuple",
+    "explanation": "*args collects any extra positional arguments passed to the function into a tuple."
+  },
+  {
+    "id": "PY-M-05",
+    "subject": "Python",
+    "topic": "File Handling & Exceptions",
+    "difficulty": "Medium",
+    "question": "Why is using 'with open(...) as f:' recommended over calling open() alone?",
+    "options": [
+      "It compresses the file automatically",
+      "It automatically closes the file even if an exception occurs",
+      "It converts text files into JSON automatically",
+      "It runs the file in a separate thread"
+    ],
+    "correct_answer": "It automatically closes the file even if an exception occurs",
+    "explanation": "The 'with' context manager guarantees proper cleanup and file closure when the block exits."
+  },
+  {
+    "id": "PY-H-01",
+    "subject": "Python",
+    "topic": "Variables and Data Types",
+    "difficulty": "Hard",
+    "question": "What is the output of: a = [1, 2]; b = a; b += [3]; print(a)?",
+    "options": ["[1, 2]", "[1, 2, 3]", "[3]", "TypeError"],
+    "correct_answer": "[1, 2, 3]",
+    "explanation": "Lists are mutable, and 'b = a' creates an alias pointing to the same list object. In-place '+=' mutates it."
+  },
+  {
+    "id": "PY-H-02",
+    "subject": "Python",
+    "topic": "Functions and Modules",
+    "difficulty": "Hard",
+    "question": "Why should you avoid 'def add_item(item, box=[]):' in Python?",
+    "options": [
+      "Lists cannot be passed to functions",
+      "The default list is created once at function definition and shared across calls",
+      "It causes a SyntaxError in Python 3",
+      "It slows down list sorting"
+    ],
+    "correct_answer": "The default list is created once at function definition and shared across calls",
+    "explanation": "Mutable default arguments are evaluated once when 'def' runs, causing state leakage across calls; use None instead."
+  },
+  {
+    "id": "PY-H-03",
+    "subject": "Python",
+    "topic": "Object-Oriented Programming",
+    "difficulty": "Hard",
+    "question": "Which built-in function delegates a method call to a parent class in an inheritance hierarchy?",
+    "options": ["parent()", "base()", "super()", "inherit()"],
+    "correct_answer": "super()",
+    "explanation": "super() returns a proxy object following Method Resolution Order (MRO) to invoke parent methods cleanly."
+  },
+  {
+    "id": "PY-H-04",
+    "subject": "Python",
+    "topic": "Data Structures (Lists & Dicts)",
+    "difficulty": "Hard",
+    "question": "What is the average time complexity of checking 'key in my_dict' in Python?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "correct_answer": "O(1)",
+    "explanation": "Python dictionaries are backed by hash tables, giving O(1) average-case key lookup."
+  },
+  {
+    "id": "PY-H-05",
+    "subject": "Python",
+    "topic": "Control Flow and Loops",
+    "difficulty": "Hard",
+    "question": "When does the 'else' clause attached to a Python 'for' loop execute?",
+    "options": [
+      "Whenever the loop runs at least once",
+      "Only if the loop terminates normally without hitting a 'break'",
+      "Only when an exception is raised",
+      "Never; 'for-else' is invalid syntax"
+    ],
+    "correct_answer": "Only if the loop terminates normally without hitting a 'break'",
+    "explanation": "A loop's 'else' block runs only when iteration completes without encountering a 'break' statement."
+  },
+
+  {
+    "id": "DS-E-01",
+    "subject": "Data Science",
+    "topic": "NumPy Arrays & Vectorization",
+    "difficulty": "Easy",
+    "question": "Which attribute returns the dimensions (rows, columns) of a NumPy array?",
+    "options": [".size", ".shape", ".length", ".dims"],
+    "correct_answer": ".shape",
+    "explanation": "The .shape attribute returns a tuple showing the size along each axis, such as (3, 4)."
+  },
+  {
+    "id": "DS-E-02",
+    "subject": "Data Science",
+    "topic": "Pandas DataFrames",
+    "difficulty": "Easy",
+    "question": "Which Pandas method displays the first 5 rows of a DataFrame by default?",
+    "options": ["df.top()", "df.first()", "df.head()", "df.show()"],
+    "correct_answer": "df.head()",
+    "explanation": "df.head(n) returns the first n rows of a DataFrame, with n=5 by default."
+  },
+  {
+    "id": "DS-E-03",
+    "subject": "Data Science",
+    "topic": "Data Cleaning & Preprocessing",
+    "difficulty": "Easy",
+    "question": "Which Pandas method counts missing (NaN) values in each column?",
+    "options": ["df.isna().sum()", "df.empty().count()", "df.missing()", "df.nulls()"],
+    "correct_answer": "df.isna().sum()",
+    "explanation": "df.isna() creates a boolean mask of missing values, and .sum() totals True entries per column."
+  },
+  {
+    "id": "DS-E-04",
+    "subject": "Data Science",
+    "topic": "Supervised Machine Learning",
+    "difficulty": "Easy",
+    "question": "Predicting a student's numeric exam score (0 to 100) from study hours is an example of:",
+    "options": ["Clustering", "Regression", "Classification", "Dimensionality Reduction"],
+    "correct_answer": "Regression",
+    "explanation": "Predicting a continuous numeric quantity is a supervised regression problem."
+  },
+  {
+    "id": "DS-E-05",
+    "subject": "Data Science",
+    "topic": "Exploratory Data Analysis",
+    "difficulty": "Easy",
+    "question": "Which chart is best suited for visualizing the distribution of a single continuous numeric variable?",
+    "options": ["Pie chart", "Histogram", "Choropleth map", "Radar chart"],
+    "correct_answer": "Histogram",
+    "explanation": "Histograms bin continuous values into intervals to reveal frequency distribution and skewness."
+  },
+  {
+    "id": "DS-M-01",
+    "subject": "Data Science",
+    "topic": "Pandas DataFrames",
+    "difficulty": "Medium",
+    "question": "What is the key difference between df.loc[] and df.iloc[] in Pandas?",
+    "options": [
+      "loc is for labels; iloc is for integer positions",
+      "loc is faster than iloc for math",
+      "iloc only works on columns",
+      "There is no difference"
+    ],
+    "correct_answer": "loc is for labels; iloc is for integer positions",
+    "explanation": ".loc[] selects rows/columns by label names, whereas .iloc[] selects by 0-based integer index positions."
+  },
+  {
+    "id": "DS-M-02",
+    "subject": "Data Science",
+    "topic": "Data Cleaning & Preprocessing",
+    "difficulty": "Medium",
+    "question": "Why is median imputation often preferred over mean imputation for skewed numeric features?",
+    "options": [
+      "Median is faster to compute than mean",
+      "Median is robust against extreme outliers",
+      "Mean only works on string columns",
+      "Median automatically scales values to [0, 1]"
+    ],
+    "correct_answer": "Median is robust against extreme outliers",
+    "explanation": "Extreme outliers pull the mean heavily, whereas the median remains representative of the center."
+  },
+  {
+    "id": "DS-M-03",
+    "subject": "Data Science",
+    "topic": "Model Evaluation & Metrics",
+    "difficulty": "Medium",
+    "question": "In a dataset where 96% of samples are 'Pass' and 4% are 'Fail', why is Accuracy alone misleading?",
+    "options": [
+      "Accuracy requires regression labels",
+      "A model predicting 'Pass' for everyone still gets 96% accuracy while missing all 'Fail' cases",
+      "Accuracy cannot exceed 50% on imbalanced data",
+      "Scikit-learn does not support accuracy_score"
+    ],
+    "correct_answer": "A model predicting 'Pass' for everyone still gets 96% accuracy while missing all 'Fail' cases",
+    "explanation": "Class imbalance makes naive majority-class predictions appear accurate; Precision, Recall, and F1-score are needed."
+  },
+  {
+    "id": "DS-M-04",
+    "subject": "Data Science",
+    "topic": "Supervised Machine Learning",
+    "difficulty": "Medium",
+    "question": "In Scikit-learn, what does TfidfVectorizer convert raw text documents into?",
+    "options": [
+      "SQL database tables",
+      "A weighted term-frequency matrix reflecting word importance",
+      "Audio spectrograms",
+      "Decision tree rules"
+    ],
+    "correct_answer": "A weighted term-frequency matrix reflecting word importance",
+    "explanation": "TF-IDF weights terms by how often they appear in a document while downweighting terms common across all documents."
+  },
+  {
+    "id": "DS-M-05",
+    "subject": "Data Science",
+    "topic": "NumPy Arrays & Vectorization",
+    "difficulty": "Medium",
+    "question": "What does np.mean(matrix, axis=0) compute on a 2D NumPy matrix?",
+    "options": [
+      "The mean of each row",
+      "The mean of each column",
+      "The single scalar mean of all elements",
+      "The diagonal sum"
+    ],
+    "correct_answer": "The mean of each column",
+    "explanation": "axis=0 collapses across rows, yielding one mean value per column."
+  },
+  {
+    "id": "DS-H-01",
+    "subject": "Data Science",
+    "topic": "Data Cleaning & Preprocessing",
+    "difficulty": "Hard",
+    "question": "What problem occurs if you call StandardScaler().fit_transform(X) on the entire dataset BEFORE train_test_split?",
+    "options": [
+      "Data leakage from test statistics into training preprocessing",
+      "Memory overflow in NumPy",
+      "One-hot encoding failure",
+      "Gradient explosion"
+    ],
+    "correct_answer": "Data leakage from test statistics into training preprocessing",
+    "explanation": "Fitting a scaler on the full dataset leaks test-set mean and variance into training; fit only on X_train."
+  },
+  {
+    "id": "DS-H-02",
+    "subject": "Data Science",
+    "topic": "Model Evaluation & Metrics",
+    "difficulty": "Hard",
+    "question": "A model achieves 99% accuracy on training data but 62% accuracy on validation data. What is happening?",
+    "options": ["Underfitting", "Overfitting", "Data normalization", "Zero variance"],
+    "correct_answer": "Overfitting",
+    "explanation": "High training accuracy paired with poor validation accuracy shows the model memorized noise instead of generalizing."
+  },
+  {
+    "id": "DS-H-03",
+    "subject": "Data Science",
+    "topic": "Model Evaluation & Metrics",
+    "difficulty": "Hard",
+    "question": "Which formula correctly defines the F1-score?",
+    "options": [
+      "(Precision + Recall) / 2",
+      "2 * (Precision * Recall) / (Precision + Recall)",
+      "True Positives / Total Samples",
+      "Precision - Recall"
+    ],
+    "correct_answer": "2 * (Precision * Recall) / (Precision + Recall)",
+    "explanation": "F1-score is the harmonic mean of Precision and Recall, penalizing extreme imbalance between the two."
+  },
+  {
+    "id": "DS-H-04",
+    "subject": "Data Science",
+    "topic": "Exploratory Data Analysis",
+    "difficulty": "Hard",
+    "question": "Using the Interquartile Range (IQR = Q3 - Q1), a common statistical rule flags values as potential outliers if they fall:",
+    "options": [
+      "Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR]",
+      "Outside [Mean - 0.5*Std, Mean + 0.5*Std]",
+      "Below Q2 only",
+      "Above Q1 + IQR"
+    ],
+    "correct_answer": "Outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR]",
+    "explanation": "Tukey's fences define mild outlier boundaries at Q1 - 1.5*IQR and Q3 + 1.5*IQR."
+  },
+  {
+    "id": "DS-H-05",
+    "subject": "Data Science",
+    "topic": "Supervised Machine Learning",
+    "difficulty": "Hard",
+    "question": "How does Random Forest primarily reduce variance compared to a single deep Decision Tree?",
+    "options": [
+      "By removing all categorical columns",
+      "By averaging/voting predictions across many trees trained on bootstrap samples and random feature subsets",
+      "By increasing tree depth to infinity",
+      "By training only on 10% of rows without replacement"
+    ],
+    "correct_answer": "By averaging/voting predictions across many trees trained on bootstrap samples and random feature subsets",
+    "explanation": "Bagging plus feature subsampling decorrelates trees, dramatically lowering ensemble variance."
+  },
+
+  {
+    "id": "MA-E-01",
+    "subject": "Mathematics",
+    "topic": "Descriptive Statistics",
+    "difficulty": "Easy",
+    "question": "What is the median of the numbers [12, 4, 9, 20, 7]?",
+    "options": ["9", "10.4", "12", "7"],
+    "correct_answer": "9",
+    "explanation": "When sorted ([4, 7, 9, 12, 20]), the middle value is 9."
+  },
+  {
+    "id": "MA-E-02",
+    "subject": "Mathematics",
+    "topic": "Probability & Bayes Theorem",
+    "difficulty": "Easy",
+    "question": "If the probability of passing a quiz on the first attempt is 0.75, what is the probability of not passing on the first attempt?",
+    "options": ["0.15", "0.25", "0.35", "0.75"],
+    "correct_answer": "0.25",
+    "explanation": "Complementary probabilities sum to 1: 1 - 0.75 = 0.25."
+  },
+  {
+    "id": "MA-E-03",
+    "subject": "Mathematics",
+    "topic": "Vectors & Dot Products",
+    "difficulty": "Easy",
+    "question": "What is the Euclidean length (L2 norm) of the vector [3, 4]?",
+    "options": ["7", "5", "12", "25"],
+    "correct_answer": "5",
+    "explanation": "sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5."
+  },
+  {
+    "id": "MA-E-04",
+    "subject": "Mathematics",
+    "topic": "Differential Calculus",
+    "difficulty": "Easy",
+    "question": "What is the derivative of f(x) = x^2 with respect to x?",
+    "options": ["x", "2x", "x^3 / 3", "2"],
+    "correct_answer": "2x",
+    "explanation": "By the power rule, d/dx(x^n) = n*x^(n-1), so d/dx(x^2) = 2x."
+  },
+  {
+    "id": "MA-E-05",
+    "subject": "Mathematics",
+    "topic": "Linear Algebra & Matrices",
+    "difficulty": "Easy",
+    "question": "If matrix A has shape (2, 3), what is the shape of its transpose A^T?",
+    "options": ["(2, 3)", "(3, 2)", "(2, 2)", "(3, 3)"],
+    "correct_answer": "(3, 2)",
+    "explanation": "Transposing swaps rows and columns, turning a 2x3 matrix into a 3x2 matrix."
+  },
+  {
+    "id": "MA-M-01",
+    "subject": "Mathematics",
+    "topic": "Linear Algebra & Matrices",
+    "difficulty": "Medium",
+    "question": "Can you multiply a (3, 4) matrix A by a (4, 2) matrix B, and what is the resulting shape?",
+    "options": [
+      "Yes, shape (3, 2)",
+      "Yes, shape (4, 4)",
+      "Yes, shape (2, 3)",
+      "No, dimensions are incompatible"
+    ],
+    "correct_answer": "Yes, shape (3, 2)",
+    "explanation": "Inner dimensions match (4 == 4), and outer dimensions give the product shape (3, 2)."
+  },
+  {
+    "id": "MA-M-02",
+    "subject": "Mathematics",
+    "topic": "Vectors & Dot Products",
+    "difficulty": "Medium",
+    "question": "What is the dot product of vectors a = [2, -1, 3] and b = [4, 5, 1]?",
+    "options": ["6", "8", "10", "16"],
+    "correct_answer": "6",
+    "explanation": "(2*4) + (-1*5) + (3*1) = 8 - 5 + 3 = 6."
+  },
+  {
+    "id": "MA-M-03",
+    "subject": "Mathematics",
+    "topic": "Distributions & Hypothesis Testing",
+    "difficulty": "Medium",
+    "question": "In a Normal distribution, approximately what percentage of values fall within ±1 standard deviation of the mean?",
+    "options": ["50%", "68%", "95%", "99.7%"],
+    "correct_answer": "68%",
+    "explanation": "By the 68-95-99.7 empirical rule, ~68% of data lies within μ ± 1σ."
+  },
+  {
+    "id": "MA-M-04",
+    "subject": "Mathematics",
+    "topic": "Differential Calculus",
+    "difficulty": "Medium",
+    "question": "In Gradient Descent optimization, why do we subtract the learning rate times the gradient from weights?",
+    "options": [
+      "The gradient points uphill (steepest ascent), so subtracting moves downhill toward lower loss",
+      "Subtracting always guarantees global optimality in 1 step",
+      "The gradient is always negative",
+      "To increase the loss function"
+    ],
+    "correct_answer": "The gradient points uphill (steepest ascent), so subtracting moves downhill toward lower loss",
+    "explanation": "Moving opposite to the gradient (-∇L) descends the loss surface toward a minimum."
+  },
+  {
+    "id": "MA-M-05",
+    "subject": "Mathematics",
+    "topic": "Distributions & Hypothesis Testing",
+    "difficulty": "Medium",
+    "question": "A student scores 90 on a test with mean 78 and standard deviation 6. What is their z-score?",
+    "options": ["1.0", "1.5", "2.0", "2.5"],
+    "correct_answer": "2.0",
+    "explanation": "z = (x - μ) / σ = (90 - 78) / 6 = 12 / 6 = 2.0."
+  },
+  {
+    "id": "MA-H-01",
+    "subject": "Mathematics",
+    "topic": "Probability & Bayes Theorem",
+    "difficulty": "Hard",
+    "question": "In Bayes' Theorem, P(A|B) = [P(B|A) * P(A)] / P(B), what is P(A) called?",
+    "options": ["Posterior probability", "Likelihood", "Prior probability", "Marginal evidence"],
+    "correct_answer": "Prior probability",
+    "explanation": "P(A) represents the initial belief (prior) before observing evidence B."
+  },
+  {
+    "id": "MA-H-02",
+    "subject": "Mathematics",
+    "topic": "Vectors & Dot Products",
+    "difficulty": "Hard",
+    "question": "If two non-zero vectors have a cosine similarity of 0, what is the angle between them?",
+    "options": ["0 degrees", "45 degrees", "90 degrees", "180 degrees"],
+    "correct_answer": "90 degrees",
+    "explanation": "cos(90°) = 0, meaning the vectors are orthogonal (perpendicular)."
+  },
+  {
+    "id": "MA-H-03",
+    "subject": "Mathematics",
+    "topic": "Linear Algebra & Matrices",
+    "difficulty": "Hard",
+    "question": "When is a square matrix singular (non-invertible)?",
+    "options": [
+      "When its determinant equals 0",
+      "When all its entries are positive",
+      "When it is symmetric",
+      "When its trace equals 1"
+    ],
+    "correct_answer": "When its determinant equals 0",
+    "explanation": "A zero determinant indicates linearly dependent rows/columns, collapsing volume to zero so no inverse exists."
+  },
+  {
+    "id": "MA-H-04",
+    "subject": "Mathematics",
+    "topic": "Descriptive Statistics",
+    "difficulty": "Hard",
+    "question": "Why does sample variance divide by (n - 1) instead of n (Bessel's correction)?",
+    "options": [
+      "To avoid division by zero when n = 0",
+      "To provide an unbiased estimate of the population variance from a sample",
+      "To make standard deviation larger than variance",
+      "Because Python arrays are 1-indexed"
+    ],
+    "correct_answer": "To provide an unbiased estimate of the population variance from a sample",
+    "explanation": "Using the sample mean uses up one degree of freedom and slightly underestimates population spread; dividing by n - 1 corrects this bias."
+  },
+  {
+    "id": "MA-H-05",
+    "subject": "Mathematics",
+    "topic": "Distributions & Hypothesis Testing",
+    "difficulty": "Hard",
+    "question": "What does the Central Limit Theorem (CLT) state about sample means as sample size n grows large?",
+    "options": [
+      "The sample mean distribution approaches a Normal distribution regardless of population shape",
+      "Every individual observation becomes normally distributed",
+      "Variance increases proportionally with n",
+      "Outliers are automatically eliminated"
+    ],
+    "correct_answer": "The sample mean distribution approaches a Normal distribution regardless of population shape",
+    "explanation": "For sufficiently large i.i.d. samples with finite variance, the sampling distribution of the mean converges toward normality."
+  },
+
+  {
+    "id": "WD-E-01",
+    "subject": "Web Development",
+    "topic": "HTML5 Semantic Structure",
+    "difficulty": "Easy",
+    "question": "Which HTML5 element should wrap the primary navigation links of a webpage?",
+    "options": ["<menu-box>", "<nav>", "<sidebar>", "<linkgroup>"],
+    "correct_answer": "<nav>",
+    "explanation": "The semantic <nav> tag tells browsers and screen readers that the section contains major navigation links."
+  },
+  {
+    "id": "WD-E-02",
+    "subject": "Web Development",
+    "topic": "CSS3 Flexbox & Grid",
+    "difficulty": "Easy",
+    "question": "Which CSS property turns an element into a flex container?",
+    "options": ["layout: flex;", "display: flex;", "position: flex;", "flex: container;"],
+    "correct_answer": "display: flex;",
+    "explanation": "Setting display: flex on a parent element enables Flexbox layout for its direct children."
+  },
+  {
+    "id": "WD-E-03",
+    "subject": "Web Development",
+    "topic": "JavaScript Fundamentals",
+    "difficulty": "Easy",
+    "question": "Which keyword declares a JavaScript variable that cannot be reassigned?",
+    "options": ["var", "let", "const", "static"],
+    "correct_answer": "const",
+    "explanation": "'const' creates a read-only reference so the variable cannot be reassigned."
+  },
+  {
+    "id": "WD-E-04",
+    "subject": "Web Development",
+    "topic": "REST APIs & JSON",
+    "difficulty": "Easy",
+    "question": "Which HTTP method is typically used to retrieve data from a REST API without modifying server state?",
+    "options": ["POST", "GET", "DELETE", "PUT"],
+    "correct_answer": "GET",
+    "explanation": "HTTP GET requests fetch resources safely without side effects."
+  },
+  {
+    "id": "WD-E-05",
+    "subject": "Web Development",
+    "topic": "Responsive Design & Accessibility",
+    "difficulty": "Easy",
+    "question": "Which attribute provides alternative text for screen readers when an image fails to load?",
+    "options": ["title", "src", "alt", "caption"],
+    "correct_answer": "alt",
+    "explanation": "The 'alt' attribute makes images accessible to assistive technologies and displays fallback text if loading fails."
+  },
+  {
+    "id": "WD-M-01",
+    "subject": "Web Development",
+    "topic": "CSS3 Flexbox & Grid",
+    "difficulty": "Medium",
+    "question": "In a row-direction Flexbox container, which property aligns items horizontally along the main axis?",
+    "options": ["align-items", "justify-content", "place-self", "grid-gap"],
+    "correct_answer": "justify-content",
+    "explanation": "justify-content controls distribution along the main axis (horizontal for flex-direction: row)."
+  },
+  {
+    "id": "WD-M-02",
+    "subject": "Web Development",
+    "topic": "DOM Manipulation & Events",
+    "difficulty": "Medium",
+    "question": "Why should you prefer element.textContent over element.innerHTML when inserting user-provided text?",
+    "options": [
+      "textContent automatically styles text in bold",
+      "textContent prevents Cross-Site Scripting (XSS) by not parsing HTML/script tags",
+      "innerHTML does not work in modern browsers",
+      "textContent translates text automatically"
+    ],
+    "correct_answer": "textContent prevents Cross-Site Scripting (XSS) by not parsing HTML/script tags",
+    "explanation": "textContent treats strings strictly as plain text, neutralizing injected <script> payloads."
+  },
+  {
+    "id": "WD-M-03",
+    "subject": "Web Development",
+    "topic": "REST APIs & JSON",
+    "difficulty": "Medium",
+    "question": "Which HTTP status code indicates that a requested resource was not found on the server?",
+    "options": ["200", "201", "404", "500"],
+    "correct_answer": "404",
+    "explanation": "404 Not Found means the server could not find the requested endpoint or resource."
+  },
+  {
+    "id": "WD-M-04",
+    "subject": "Web Development",
+    "topic": "JavaScript Fundamentals",
+    "difficulty": "Medium",
+    "question": "What does [10, 20, 30].filter(n => n > 15) return in JavaScript?",
+    "options": ["[10]", "[20, 30]", "[true, true]", "20"],
+    "correct_answer": "[20, 30]",
+    "explanation": "Array.prototype.filter returns a new array containing only elements that pass the predicate test."
+  },
+  {
+    "id": "WD-M-05",
+    "subject": "Web Development",
+    "topic": "Responsive Design & Accessibility",
+    "difficulty": "Medium",
+    "question": "Which CSS feature applies different layout rules based on screen width, such as '@media (min-width: 768px)'?",
+    "options": ["CSS Variables", "Media Queries", "Keyframes", "Pseudo-elements"],
+    "correct_answer": "Media Queries",
+    "explanation": "Media queries conditionally apply styles when viewport characteristics match specified breakpoints."
+  },
+  {
+    "id": "WD-H-01",
+    "subject": "Web Development",
+    "topic": "JavaScript Fundamentals",
+    "difficulty": "Hard",
+    "question": "Why is strict equality (===) preferred over loose equality (==) in JavaScript?",
+    "options": [
+      "=== checks both value and type without implicit type coercion",
+      "== only compares numbers",
+      "=== compares object memory addresses deeply",
+      "== is deprecated syntax"
+    ],
+    "correct_answer": "=== checks both value and type without implicit type coercion",
+    "explanation": "Loose equality performs surprising coercions (e.g., '0' == false is true), whereas === requires matching types."
+  },
+  {
+    "id": "WD-H-02",
+    "subject": "Web Development",
+    "topic": "DOM Manipulation & Events",
+    "difficulty": "Hard",
+    "question": "What is 'event delegation' in DOM programming?",
+    "options": [
+      "Attaching separate listeners to every single button",
+      "Attaching a single listener on a parent element to handle events bubbling up from child elements",
+      "Blocking all click events during page load",
+      "Moving JavaScript into inline HTML onclick attributes"
+    ],
+    "correct_answer": "Attaching a single listener on a parent element to handle events bubbling up from child elements",
+    "explanation": "Event delegation leverages event bubbling to handle dynamically added child elements efficiently with one listener."
+  },
+  {
+    "id": "WD-H-03",
+    "subject": "Web Development",
+    "topic": "REST APIs & JSON",
+    "difficulty": "Hard",
+    "question": "When using JavaScript's fetch(), does a 404 or 500 HTTP response automatically cause the Promise to reject?",
+    "options": [
+      "Yes, fetch rejects on any 4xx or 5xx status",
+      "No, fetch only rejects on network failures; you must check response.ok manually",
+      "Yes, unless headers are omitted",
+      "Only 500 rejects; 404 resolves"
+    ],
+    "correct_answer": "No, fetch only rejects on network failures; you must check response.ok manually",
+    "explanation": "fetch() resolves normally for HTTP error statuses, so always verify response.ok (or response.status) before parsing."
+  },
+  {
+    "id": "WD-H-04",
+    "subject": "Web Development",
+    "topic": "CSS3 Flexbox & Grid",
+    "difficulty": "Hard",
+    "question": "What does 'grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))' achieve?",
+    "options": [
+      "Fixes the layout to always show 4 columns",
+      "Creates responsive columns at least 240px wide that wrap automatically as viewport width changes",
+      "Hides overflow cards on mobile screens",
+      "Applies Flexbox wrapping instead of Grid"
+    ],
+    "correct_answer": "Creates responsive columns at least 240px wide that wrap automatically as viewport width changes",
+    "explanation": "auto-fit + minmax() dynamically fits as many >=240px tracks as available space allows and shares remaining width via 1fr."
+  },
+  {
+    "id": "WD-H-05",
+    "subject": "Web Development",
+    "topic": "HTML5 Semantic Structure",
+    "difficulty": "Hard",
+    "question": "Why should you use a native <button> instead of a <div onclick='...'> for interactive actions?",
+    "options": [
+      "<button> cannot be styled with CSS",
+      "<button> provides built-in keyboard focus, Enter/Space activation, and semantic screen-reader role",
+      "<div> does not support click events",
+      "<button> automatically submits REST GET requests"
+    ],
+    "correct_answer": "<button> provides built-in keyboard focus, Enter/Space activation, and semantic screen-reader role",
+    "explanation": "Native <button> elements handle Tab focus, keyboard activation, disabled states, and accessibility roles out of the box."
+  }
+]

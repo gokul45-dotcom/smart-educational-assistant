@@ -1,0 +1,242 @@
+[
+  {
+    "student_id": "DAS015113",
+    "name": "GOKUL V",
+    "email": "gokul.v@dataalcott.edu",
+    "skill_level": "Intermediate",
+    "preferred_subjects": ["Python", "Data Science", "Mathematics", "Web Development"],
+    "daily_study_hours": 2.0,
+    "completed_topics": {
+      "Python": [
+        "Variables and Data Types",
+        "Control Flow and Loops",
+        "Functions and Modules",
+        "Data Structures (Lists & Dicts)"
+      ],
+      "Data Science": [
+        "NumPy Arrays & Vectorization",
+        "Pandas DataFrames",
+        "Exploratory Data Analysis"
+      ],
+      "Mathematics": [
+        "Descriptive Statistics",
+        "Vectors & Dot Products"
+      ],
+      "Web Development": [
+        "HTML5 Semantic Structure",
+        "CSS3 Flexbox & Grid"
+      ]
+    },
+    "quiz_history": [
+      {
+        "quiz_id": "QZ-1001",
+        "timestamp": "2026-11-28 10:15",
+        "subject": "Python",
+        "difficulty": "Easy",
+        "score": 5,
+        "total": 5,
+        "percentage": 100.0,
+        "topic_breakdown": {
+          "Variables and Data Types": {"correct": 1, "total": 1},
+          "Control Flow and Loops": {"correct": 1, "total": 1},
+          "Functions and Modules": {"correct": 1, "total": 1},
+          "Data Structures (Lists & Dicts)": {"correct": 1, "total": 1},
+          "File Handling & Exceptions": {"correct": 1, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-1002",
+        "timestamp": "2026-11-30 15:40",
+        "subject": "Data Science",
+        "difficulty": "Medium",
+        "score": 4,
+        "total": 5,
+        "percentage": 80.0,
+        "topic_breakdown": {
+          "Pandas DataFrames": {"correct": 1, "total": 1},
+          "Data Cleaning & Preprocessing": {"correct": 0, "total": 1},
+          "Model Evaluation & Metrics": {"correct": 1, "total": 1},
+          "Supervised Machine Learning": {"correct": 1, "total": 1},
+          "NumPy Arrays & Vectorization": {"correct": 1, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-1003",
+        "timestamp": "2026-12-02 18:20",
+        "subject": "Mathematics",
+        "difficulty": "Medium",
+        "score": 3,
+        "total": 5,
+        "percentage": 60.0,
+        "topic_breakdown": {
+          "Linear Algebra & Matrices": {"correct": 0, "total": 1},
+          "Vectors & Dot Products": {"correct": 1, "total": 1},
+          "Distributions & Hypothesis Testing": {"correct": 1, "total": 2},
+          "Differential Calculus": {"correct": 1, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-1004",
+        "timestamp": "2026-12-04 11:10",
+        "subject": "Web Development",
+        "difficulty": "Easy",
+        "score": 4,
+        "total": 5,
+        "percentage": 80.0,
+        "topic_breakdown": {
+          "HTML5 Semantic Structure": {"correct": 1, "total": 1},
+          "CSS3 Flexbox & Grid": {"correct": 1, "total": 1},
+          "JavaScript Fundamentals": {"correct": 1, "total": 1},
+          "REST APIs & JSON": {"correct": 0, "total": 1},
+          "Responsive Design & Accessibility": {"correct": 1, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-1005",
+        "timestamp": "2026-12-06 16:45",
+        "subject": "Python",
+        "difficulty": "Medium",
+        "score": 4,
+        "total": 5,
+        "percentage": 80.0,
+        "topic_breakdown": {
+          "Data Structures (Lists & Dicts)": {"correct": 1, "total": 1},
+          "Control Flow and Loops": {"correct": 1, "total": 1},
+          "Object-Oriented Programming": {"correct": 0, "total": 1},
+          "Functions and Modules": {"correct": 1, "total": 1},
+          "File Handling & Exceptions": {"correct": 1, "total": 1}
+        }
+      }
+    ],
+    "chat_history": [
+      {
+        "timestamp": "2026-12-06 16:50",
+        "question": "How does Object-Oriented Programming work in Python?",
+        "detected_subject": "Python",
+        "detected_topic": "Object-Oriented Programming"
+      }
+    ],
+    "created_at": "2026-11-25"
+  },
+  {
+    "student_id": "DAS015114",
+    "name": "Aarav Sharma",
+    "email": "aarav.s@dataalcott.edu",
+    "skill_level": "Beginner",
+    "preferred_subjects": ["Python", "Web Development"],
+    "daily_study_hours": 1.5,
+    "completed_topics": {
+      "Python": ["Variables and Data Types", "Control Flow and Loops"],
+      "Data Science": ["NumPy Arrays & Vectorization"],
+      "Mathematics": ["Descriptive Statistics"],
+      "Web Development": ["HTML5 Semantic Structure"]
+    },
+    "quiz_history": [
+      {
+        "quiz_id": "QZ-2001",
+        "timestamp": "2026-11-29 09:30",
+        "subject": "Python",
+        "difficulty": "Easy",
+        "score": 3,
+        "total": 5,
+        "percentage": 60.0,
+        "topic_breakdown": {
+          "Variables and Data Types": {"correct": 1, "total": 1},
+          "Control Flow and Loops": {"correct": 1, "total": 1},
+          "Functions and Modules": {"correct": 0, "total": 1},
+          "Data Structures (Lists & Dicts)": {"correct": 1, "total": 1},
+          "File Handling & Exceptions": {"correct": 0, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-2002",
+        "timestamp": "2026-12-03 14:15",
+        "subject": "Web Development",
+        "difficulty": "Easy",
+        "score": 4,
+        "total": 5,
+        "percentage": 80.0,
+        "topic_breakdown": {
+          "HTML5 Semantic Structure": {"correct": 1, "total": 1},
+          "CSS3 Flexbox & Grid": {"correct": 1, "total": 1},
+          "JavaScript Fundamentals": {"correct": 1, "total": 1},
+          "REST APIs & JSON": {"correct": 0, "total": 1},
+          "Responsive Design & Accessibility": {"correct": 1, "total": 1}
+        }
+      }
+    ],
+    "chat_history": [],
+    "created_at": "2026-11-26"
+  },
+  {
+    "student_id": "DAS015115",
+    "name": "Priya Nair",
+    "email": "priya.n@dataalcott.edu",
+    "skill_level": "Advanced",
+    "preferred_subjects": ["Data Science", "Mathematics"],
+    "daily_study_hours": 3.0,
+    "completed_topics": {
+      "Python": [
+        "Variables and Data Types",
+        "Control Flow and Loops",
+        "Functions and Modules",
+        "Data Structures (Lists & Dicts)",
+        "Object-Oriented Programming",
+        "File Handling & Exceptions"
+      ],
+      "Data Science": [
+        "NumPy Arrays & Vectorization",
+        "Pandas DataFrames",
+        "Data Cleaning & Preprocessing",
+        "Exploratory Data Analysis",
+        "Supervised Machine Learning"
+      ],
+      "Mathematics": [
+        "Linear Algebra & Matrices",
+        "Probability & Bayes Theorem",
+        "Descriptive Statistics",
+        "Vectors & Dot Products"
+      ],
+      "Web Development": [
+        "HTML5 Semantic Structure",
+        "CSS3 Flexbox & Grid",
+        "JavaScript Fundamentals"
+      ]
+    },
+    "quiz_history": [
+      {
+        "quiz_id": "QZ-3001",
+        "timestamp": "2026-12-01 11:00",
+        "subject": "Data Science",
+        "difficulty": "Hard",
+        "score": 5,
+        "total": 5,
+        "percentage": 100.0,
+        "topic_breakdown": {
+          "Data Cleaning & Preprocessing": {"correct": 1, "total": 1},
+          "Model Evaluation & Metrics": {"correct": 2, "total": 2},
+          "Exploratory Data Analysis": {"correct": 1, "total": 1},
+          "Supervised Machine Learning": {"correct": 1, "total": 1}
+        }
+      },
+      {
+        "quiz_id": "QZ-3002",
+        "timestamp": "2026-12-05 17:30",
+        "subject": "Mathematics",
+        "difficulty": "Hard",
+        "score": 4,
+        "total": 5,
+        "percentage": 80.0,
+        "topic_breakdown": {
+          "Probability & Bayes Theorem": {"correct": 1, "total": 1},
+          "Vectors & Dot Products": {"correct": 1, "total": 1},
+          "Linear Algebra & Matrices": {"correct": 1, "total": 1},
+          "Descriptive Statistics": {"correct": 1, "total": 1},
+          "Distributions & Hypothesis Testing": {"correct": 0, "total": 1}
+        }
+      }
+    ],
+    "chat_history": [],
+    "created_at": "2026-11-24"
+  }
+]
